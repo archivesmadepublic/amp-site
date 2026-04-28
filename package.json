@@ -1,0 +1,9 @@
+{
+  "name": "amp-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Archives Made Public — static site with Decap CMS",
+  "scripts": {
+    "build": "node scripts/build-manifests.js"
+  }
+}

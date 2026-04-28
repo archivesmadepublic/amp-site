@@ -1,0 +1,109 @@
+# Decap CMS configuration for Archives Made Public
+# This file describes every "collection" (upload area) that appears in the admin panel.
+# Login uses GitHub OAuth via your Cloudflare Worker (set base_url below).
+
+backend:
+  name: github
+  repo: archivesmadepublic/amp-site
+  branch: main
+  # Cloudflare Worker that bridges GitHub OAuth.
+  # After deploying the worker, replace the URL below with yours.
+  base_url: https://amp-oauth.YOUR-WORKER-SUBDOMAIN.workers.dev
+
+# Where uploaded photos go on disk
+media_folder: "images"
+public_folder: "/images"
+
+# Show the editing UI; "simple" is the workflow we want (publish on save)
+publish_mode: simple
+
+# A reusable list of fields each photo entry has.
+# image is required; title/year/caption/order are optional and start hidden-feeling
+# (they have hint text telling you to leave them blank if unused).
+# featured is the homepage toggle.
+# YAML anchor (&photo_fields) lets us reuse this block across all 6 collections.
+_photo_fields: &photo_fields
+  - { name: image,    label: "Photo",                  widget: image }
+  - { name: featured, label: "Feature on homepage?",   widget: boolean, default: false, hint: "Toggle ON to include in the landing-page work grid." }
+  - { name: title,    label: "Title (optional)",       widget: string,  required: false, hint: "Leave blank if not needed. e.g. 'Static / Bloom Tour'" }
+  - { name: year,     label: "Year (optional)",        widget: string,  required: false, hint: "Leave blank if not needed. e.g. '2025'" }
+  - { name: caption,  label: "Caption (optional)",     widget: text,    required: false, hint: "Leave blank if not needed. Short description shown on hover." }
+  - { name: order,    label: "Order (optional)",       widget: number,  required: false, value_type: int, hint: "Lower numbers appear first. Leave blank to use upload order." }
+  - { name: size,     label: "Grid size",              widget: select,  default: "6", options: ["3", "4", "6", "8", "12"], hint: "How wide on the grid (12 = full width, 6 = half, 4 = third)." }
+  - { name: aspect,   label: "Aspect ratio",           widget: select,  default: "4/5", options: ["1/1", "3/4", "4/5", "16/10", "16/9", "21/9"] }
+
+collections:
+  - name: concerts
+    label: "Photography — Concerts"
+    label_singular: "Concert photo"
+    folder: "data/concerts"
+    create: true
+    slug: "{{year}}-{{slug}}-{{random}}"
+    extension: json
+    format: json
+    summary: "{{title}} — {{year}}"
+    fields: *photo_fields
+
+  - name: nightlife
+    label: "Photography — Nightlife"
+    label_singular: "Nightlife photo"
+    folder: "data/nightlife"
+    create: true
+    slug: "{{year}}-{{slug}}-{{random}}"
+    extension: json
+    format: json
+    summary: "{{title}} — {{year}}"
+    fields: *photo_fields
+
+  - name: portraits
+    label: "Photography — Portraits"
+    label_singular: "Portrait"
+    folder: "data/portraits"
+    create: true
+    slug: "{{year}}-{{slug}}-{{random}}"
+    extension: json
+    format: json
+    summary: "{{title}} — {{year}}"
+    fields: *photo_fields
+
+  - name: sports
+    label: "Photography — Sports"
+    label_singular: "Sports photo"
+    folder: "data/sports"
+    create: true
+    slug: "{{year}}-{{slug}}-{{random}}"
+    extension: json
+    format: json
+    summary: "{{title}} — {{year}}"
+    fields: *photo_fields
+
+  - name: product
+    label: "Photography — Product"
+    label_singular: "Product photo"
+    folder: "data/product"
+    create: true
+    slug: "{{year}}-{{slug}}-{{random}}"
+    extension: json
+    format: json
+    summary: "{{title}} — {{year}}"
+    fields: *photo_fields
+
+  - name: film
+    label: "Film"
+    label_singular: "Film"
+    folder: "data/film"
+    create: true
+    slug: "{{year}}-{{slug}}-{{random}}"
+    extension: json
+    format: json
+    summary: "{{title}} — {{year}}"
+    fields:
+      - { name: image,    label: "Cover frame",         widget: image }
+      - { name: featured, label: "Feature on homepage?", widget: boolean, default: false }
+      - { name: title,    label: "Title (optional)",    widget: string,  required: false }
+      - { name: year,     label: "Year (optional)",     widget: string,  required: false }
+      - { name: caption,  label: "Caption (optional)",  widget: text,    required: false }
+      - { name: order,    label: "Order (optional)",    widget: number,  required: false, value_type: int }
+      - { name: size,     label: "Grid size",           widget: select,  default: "6", options: ["3","4","6","8","12"] }
+      - { name: aspect,   label: "Aspect ratio",        widget: select,  default: "16/10", options: ["1/1","3/4","4/5","16/10","16/9","21/9"] }
+      - { name: video_url, label: "Video link (optional)", widget: string, required: false, hint: "Vimeo/YouTube URL. Leave blank if cover only." }
